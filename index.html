@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wunschzettel an die KI | fiedler-IT</title>
+<style>
+/* fiedler-IT Corporate Design: #25282F Header/Footer/Überschriften, #9C4077/#AE4682 einzige Akzente.
+   Keine externen Ressourcen (keine Google Fonts, kein CDN) – nichts wird an Dritte geladen. */
+:root{--acc:#9C4077;--acc2:#AE4682;--dark:#25282F;--bg:#F3F4F8;--txt:#444;--line:#C9CCD6;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Open Sans",Arial,sans-serif;overflow-x:clip}
+header,footer{background:var(--dark);color:#fff;padding:16px max(5vw,16px)}
+header img{display:block;height:42px;width:auto}
+main{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 56px}
+h1{color:var(--dark);font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0 0 28px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.card{position:relative;background:#fff;border:2px solid transparent;border-radius:14px;box-shadow:0 1px 3px rgba(37,40,47,.08);transition:border-color .15s,box-shadow .15s}
+.card.on{border-color:var(--acc);box-shadow:0 6px 18px rgba(156,64,119,.18)}
+.pick{display:grid;grid-template-columns:56px minmax(0,1fr) 28px;gap:16px;align-items:start;padding:20px;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ico{width:56px;height:56px;border-radius:50%;background:var(--acc2);display:grid;place-items:center}
+.ico svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:#fff;stroke:none}
+.t{display:block;color:var(--dark);font-size:21px;font-weight:700;line-height:1.25;margin:2px 0 4px}
+.tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;margin-top:2px;transition:background .15s,border-color .15s}
+.tick svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.card.on .tick{background:var(--acc);border-color:var(--acc)}
+.card.on .tick svg{opacity:1}
+.pick input:focus-visible~.tick{outline:3px solid var(--acc2);outline-offset:3px}
+.note{display:none;padding:0 20px 20px}
+.card.on .note{display:block}
+label.l{display:block;font-weight:600;color:var(--dark);margin:0 0 6px}
+.opt{font-weight:400;color:#6B6F7A}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--dark);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{resize:vertical;min-height:84px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+.who{background:#fff;border-radius:14px;padding:20px;margin-top:24px;box-shadow:0 1px 3px rgba(37,40,47,.08)}
+.who h2{color:var(--dark);font-size:21px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.legal{font-size:14px;color:#6B6F7A;margin:16px 0 0}
+a{color:var(--acc)}a:hover{color:var(--acc2)}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+button{font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--acc);border:0;border-radius:10px;min-height:52px;padding:0 32px;cursor:pointer}
+button:hover{background:var(--acc2)}
+button:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin:0;color:#B3261E;font-weight:600}
+#done{text-align:center;padding:clamp(32px,8vw,80px) 0}
+#done .ico{width:80px;height:80px;margin:0 auto 20px}
+#done .ico svg{width:40px;height:40px;stroke-width:3}
+#done h1:focus{outline:none}
+footer{font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:#fff}
+@media(max-width:600px){button{width:100%}.pick{padding:16px;gap:12px}.note{padding:0 16px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="fiedler-IT" width="200" height="42"></header>
+<main>
+<form id="f" novalidate>
+  <h1>Wunschzettel an die KI</h1>
+  <p class="lead">Was wünschst du dir? Tippe an, was du dir näher anschauen möchtest – gern auch mehreres.</p>
+
+  <div class="grid">
+    <div class="card">
+      <label class="pick">
+        <input type="checkbox" id="c-nolimits" aria-describedby="d-nolimits">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="M12 15l4-5"/><circle class="f" cx="12" cy="15" r="1.6"/><path d="M12 6v1.5M6.8 9.2l1 .9M17.2 9.2l-1 .9"/></svg></span>
+        <span><span class="t">NO LIMITS</span><span id="d-nolimits">Dein Dashboard: Deine private KI mit Modulen nach Bedarf.</span></span>
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </label>
+      <div class="note"><label class="l" for="n-nolimits">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-nolimits" maxlength="500" rows="3"></textarea></div>
+    </div>
+
+    <div class="card">
+      <label class="pick">
+        <input type="checkbox" id="c-bergfuehrer" aria-describedby="d-bergfuehrer">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="f" d="M2 20 9 8l4 6 2.5-3.5L22 20z"/></svg></span>
+        <span><span class="t">KI-Bergführer</span><span id="d-bergfuehrer">Der Weg: vom Potenzial-Check bis zur KI im ganzen Betrieb.</span></span>
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </label>
+      <div class="note"><label class="l" for="n-bergfuehrer">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-bergfuehrer" maxlength="500" rows="3"></textarea></div>
+    </div>
+
+    <div class="card">
+      <label class="pick">
+        <input type="checkbox" id="c-seilschaft" aria-describedby="d-seilschaft">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="4" width="12" height="9" rx="1"/><circle class="f" cx="5.5" cy="10" r="2.3"/><path d="M2 20v-2.5A3.5 3.5 0 0 1 5.5 14h1a3 3 0 0 0 2.4-1.2L11 10"/></svg></span>
+        <span><span class="t">KI-Seilschaft</span><span id="d-seilschaft">Die Schulung: Dein Team lernt den sicheren Umgang mit KI.</span></span>
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </label>
+      <div class="note"><label class="l" for="n-seilschaft">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-seilschaft" maxlength="500" rows="3"></textarea></div>
+    </div>
+
+    <div class="card">
+      <label class="pick">
+        <input type="checkbox" id="c-gipfeltreffen" aria-describedby="d-gipfeltreffen">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="f" cx="9" cy="7.5" r="3"/><path d="M3 19v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle class="f" cx="17" cy="8.5" r="2.5"/><path d="M16.5 13.2A4 4 0 0 1 21 17v1.5"/></svg></span>
+        <span><span class="t">KI-Gipfeltreffen</span><span id="d-gipfeltreffen">Der Austausch: Unternehmer aus der Region, alle 4 bis 6 Wochen.</span></span>
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </label>
+      <div class="note"><label class="l" for="n-gipfeltreffen">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-gipfeltreffen" maxlength="500" rows="3"></textarea></div>
+    </div>
+  </div>
+
+  <section class="who" aria-labelledby="who-h">
+    <h2 id="who-h">Wer bist du? <span class="opt">(freiwillig)</span></h2>
+    <div class="row">
+      <div><label class="l" for="name">Name</label><input type="text" id="name" autocomplete="name" maxlength="100"></div>
+      <div><label class="l" for="firma">Firma</label><input type="text" id="firma" autocomplete="organization" maxlength="100"></div>
+    </div>
+    <p class="legal">Name und Firma sind freiwillig. Wir nutzen deine Angaben nur, um unsere KI-Angebote zu planen und uns – falls du deinen Namen nennst – bei dir zu melden. Mehr in unserer <a href="https://fiedler-it.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+  </section>
+
+  <div class="send">
+    <button type="submit" id="send">Interesse senden</button>
+    <p id="msg" role="alert" aria-live="assertive"></p>
+  </div>
+</form>
+
+<section id="done" hidden>
+  <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  <h1 id="done-h" tabindex="-1">Danke!</h1>
+  <p class="lead" id="done-p"></p>
+</section>
+</main>
+<footer><span>fiedler-IT GmbH</span><a href="https://fiedler-it.com/impressum/" target="_blank" rel="noopener">Impressum</a><a href="https://fiedler-it.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></footer>
+
+<script>
+{
+  // Power-Automate-Trigger ("When an HTTP request is received"). Die URL ist öffentlich sichtbar;
+  // Schutz über Schema-Validierung + Längenlimits im Flow.
+  const FLOW_URL = "https://default41fdefeb48ea42799d6c43fedd2c7d.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/e9611b01b3b444a0b76194afd17fa028/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=if1FEF7KXJd3orlGWBWugbIH2HgrvBUCIS3YikQBfJk";
+  const OFFERS = {nolimits: "NO LIMITS", bergfuehrer: "KI-Bergführer", seilschaft: "KI-Seilschaft", gipfeltreffen: "KI-Gipfeltreffen"};
+  const $ = id => document.getElementById(id);
+  const form = $("f"), msg = $("msg"), btn = $("send");
+
+  const sync = () => { for (const k in OFFERS) $("c-" + k).closest(".card").classList.toggle("on", $("c-" + k).checked); };
+  window.addEventListener("pageshow", sync); // Zurück-Navigation stellt Häkchen ohne change-Event wieder her
+
+  form.addEventListener("change", e => {
+    if (e.target.type !== "checkbox") return;
+    sync();
+    if (e.target.checked) msg.textContent = "";
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    const v = id => $(id).value.trim();
+    const data = {name: v("name").slice(0, 100), firma: v("firma").slice(0, 100)};
+    const chosen = [];
+    for (const k in OFFERS) {
+      const on = $("c-" + k).checked;
+      data[k] = on;
+      data[k + "_note"] = on ? v("n-" + k).slice(0, 500) : "";
+      if (on) chosen.push(OFFERS[k]);
+    }
+    if (!chosen.length) { msg.textContent = "Bitte wähle mindestens ein Angebot aus."; return; }
+
+    btn.disabled = true; btn.textContent = "Wird gesendet …"; msg.textContent = "";
+    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 15000);
+    try {
+      const r = await fetch(FLOW_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data), signal: ac.signal});
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      form.hidden = true;
+      $("done").hidden = false;
+      $("done-h").textContent = data.name ? "Danke, " + data.name + "!" : "Danke!";
+      $("done-p").textContent = "Dein Interesse an " + chosen.join(", ") + " ist angekommen.";
+      window.scrollTo(0, 0);
+      $("done-h").focus();
+    } catch (err) {
+      msg.textContent = "Senden hat leider nicht geklappt. Bitte prüfe deine Verbindung und versuche es nochmal.";
+      btn.disabled = false; btn.textContent = "Interesse senden";
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+}
+</script>
+</body>
+</html>
