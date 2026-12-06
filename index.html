@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#25282F">
 <title>Wunschzettel an die KI | fiedler-IT</title>
 <style>
 /* fiedler-IT Corporate Design: #25282F Header/Footer/Überschriften, #9C4077/#AE4682 einzige Akzente.
    Keine externen Ressourcen (keine Google Fonts, kein CDN) – nichts wird an Dritte geladen. */
-:root{--acc:#9C4077;--acc2:#AE4682;--dark:#25282F;--bg:#F3F4F8;--txt:#444;--line:#C9CCD6;color-scheme:light}
+:root{--acc:#9C4077;--acc2:#AE4682;--dark:#25282F;--bg:#F3F4F8;--txt:#444;--line:#C9CCD6;color-scheme:only light}
+/* only light: verhindert, dass Handy-Browser die Seite automatisch abdunkeln */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Open Sans",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Open Sans",Arial,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 header,footer{background:var(--dark);color:#fff;padding:16px max(5vw,16px)}
 header img{display:block;height:42px;width:auto}
-main{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 56px}
+main{flex:1 0 auto;width:100%;max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 56px}
 h1{color:var(--dark);font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
 .lead{margin:0 0 28px;font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
@@ -32,19 +35,19 @@ h1{color:var(--dark);font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8
 .pick input:focus-visible~.tick{outline:3px solid var(--acc2);outline-offset:3px}
 .stars{border:0;margin:0;padding:0 20px 14px 92px}
 .stars legend{padding:0;font-size:14px;color:#6B6F7A}
-.stars .r{display:flex;margin-left:-7px}
-.stars label{position:relative;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.stars .r{display:flex;margin-left:-8px}
+.stars label{position:relative;display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
+.pick,.stars label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .stars input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.stars svg{width:30px;height:30px;fill:#fff;stroke:#8A8E99;stroke-width:1.5;stroke-linejoin:round;transition:fill .15s,stroke .15s}
-.stars label:hover svg{stroke:var(--acc)}
+.stars svg{width:32px;height:32px;fill:#fff;stroke:#8A8E99;stroke-width:1.5;stroke-linejoin:round;transition:fill .15s,stroke .15s}
+@media(hover:hover){.stars label:hover svg{stroke:var(--acc)}}
 .stars label.on svg{fill:var(--acc);stroke:var(--acc)}
 .stars input:focus-visible+svg{outline:3px solid var(--acc2);outline-offset:2px;border-radius:4px}
-.note{display:none;padding:0 20px 20px}
-.card.on .note{display:block}
+.note{padding:0 20px 20px}
 label.l{display:block;font-weight:600;color:var(--dark);margin:0 0 6px}
 .opt{font-weight:400;color:#6B6F7A}
 input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--dark);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-textarea{resize:vertical;min-height:84px}
+textarea{resize:vertical;min-height:64px;max-height:240px;field-sizing:content}
 input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
 .who{background:#fff;border-radius:14px;padding:20px;margin-top:24px;box-shadow:0 1px 3px rgba(37,40,47,.08)}
 .who h2{color:var(--dark);font-size:21px;margin:0 0 14px}
@@ -62,8 +65,8 @@ button:disabled{opacity:.6;cursor:wait}
 #done .ico svg{width:40px;height:40px;stroke-width:3}
 #done h1:focus{outline:none}
 footer{font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
-footer a{color:#fff}
-@media(max-width:600px){button{width:100%}.pick{padding:16px;gap:12px}.stars{padding:0 16px 12px 84px}.note{padding:0 16px 16px}}
+footer a{color:#fff;padding:4px 0}
+@media(max-width:600px){button{width:100%}.pick{padding:16px;gap:12px;grid-template-columns:44px minmax(0,1fr) 28px}.pick .ico{width:44px;height:44px}.pick .ico svg{width:24px;height:24px}.t{font-size:19px}.stars{padding:0 16px 12px}.note{padding:0 16px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -82,7 +85,7 @@ footer a{color:#fff}
         <span><span class="t">NO LIMITS</span><span id="d-nolimits">Dein Dashboard: Deine private KI mit Modulen nach Bedarf.</span></span>
         <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       </label>
-      <div class="note"><label class="l" for="n-nolimits">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-nolimits" maxlength="500" rows="3"></textarea></div>
+      <div class="note"><label class="l" for="n-nolimits">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-nolimits" maxlength="500" rows="2"></textarea></div>
     </div>
 
     <div class="card">
@@ -92,7 +95,7 @@ footer a{color:#fff}
         <span><span class="t">KI-Bergführer</span><span id="d-bergfuehrer">Der Weg: vom Potenzial-Check bis zur KI im ganzen Betrieb.</span></span>
         <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       </label>
-      <div class="note"><label class="l" for="n-bergfuehrer">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-bergfuehrer" maxlength="500" rows="3"></textarea></div>
+      <div class="note"><label class="l" for="n-bergfuehrer">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-bergfuehrer" maxlength="500" rows="2"></textarea></div>
     </div>
 
     <div class="card">
@@ -102,7 +105,7 @@ footer a{color:#fff}
         <span><span class="t">KI-Seilschaft</span><span id="d-seilschaft">Die Schulung: Dein Team lernt den sicheren Umgang mit KI.</span></span>
         <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       </label>
-      <div class="note"><label class="l" for="n-seilschaft">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-seilschaft" maxlength="500" rows="3"></textarea></div>
+      <div class="note"><label class="l" for="n-seilschaft">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-seilschaft" maxlength="500" rows="2"></textarea></div>
     </div>
 
     <div class="card">
@@ -112,15 +115,15 @@ footer a{color:#fff}
         <span><span class="t">KI-Gipfeltreffen</span><span id="d-gipfeltreffen">Der Austausch: Unternehmer aus der Region, alle 4 bis 6 Wochen.</span></span>
         <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       </label>
-      <div class="note"><label class="l" for="n-gipfeltreffen">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-gipfeltreffen" maxlength="500" rows="3"></textarea></div>
+      <div class="note"><label class="l" for="n-gipfeltreffen">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-gipfeltreffen" maxlength="500" rows="2"></textarea></div>
     </div>
   </div>
 
   <section class="who" aria-labelledby="who-h">
     <h2 id="who-h">Wer bist du? <span class="opt">(freiwillig)</span></h2>
     <div class="row">
-      <div><label class="l" for="name">Name</label><input type="text" id="name" autocomplete="name" maxlength="100"></div>
-      <div><label class="l" for="firma">Firma</label><input type="text" id="firma" autocomplete="organization" maxlength="100"></div>
+      <div><label class="l" for="name">Name</label><input type="text" id="name" autocomplete="name" autocapitalize="words" maxlength="100"></div>
+      <div><label class="l" for="firma">Firma</label><input type="text" id="firma" autocomplete="organization" autocapitalize="words" maxlength="100"></div>
     </div>
     <p class="legal">Name und Firma sind freiwillig. Wir nutzen deine Angaben nur, um unsere KI-Angebote zu planen und uns – falls du deinen Namen nennst – bei dir zu melden. Mehr in unserer <a href="https://fiedler-it.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
   </section>
@@ -153,9 +156,11 @@ footer a{color:#fff}
   for (const k in OFFERS) $("c-" + k).closest(".pick").insertAdjacentHTML("afterend",
     `<fieldset class="stars" aria-label="${OFFERS[k]}: Wie findest du den Vorschlag?"><legend aria-hidden="true">Wie findest du den Vorschlag?</legend><span class="r">` +
     [1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="s-${k}" value="${i}" aria-label="${i} von 5 Sternen">${STAR}</label>`).join("") + "</span></fieldset>");
-  const stars = k => +(form.querySelector(`input[name="s-${k}"]:checked`)?.value || 0);
+  // ohne ?. – sonst bricht das ganze Skript auf älteren iPhones (iOS < 13.4)
+  const val = el => el ? +el.value : 0;
+  const stars = k => val(form.querySelector(`input[name="s-${k}"]:checked`));
   const paint = fs => {
-    const v = +(fs.querySelector(":checked")?.value || 0);
+    const v = val(fs.querySelector(":checked"));
     fs.dataset.v = v;
     fs.querySelectorAll("label").forEach((l, i) => l.classList.toggle("on", i < v));
   };
@@ -187,16 +192,16 @@ footer a{color:#fff}
     const v = id => $(id).value.trim();
     const data = {name: v("name").slice(0, 100), firma: v("firma").slice(0, 100)};
     const chosen = [];
-    let rated = 0;
+    let filled = 0;
     for (const k in OFFERS) {
       const on = $("c-" + k).checked, s = stars(k);
       data[k] = on;
-      data[k + "_note"] = on ? v("n-" + k).slice(0, 500) : "";
+      data[k + "_note"] = v("n-" + k).slice(0, 500);
       data[k + "_sterne"] = s || null;
       if (on) chosen.push(OFFERS[k]);
-      if (s) rated++;
+      if (on || s || data[k + "_note"]) filled++;
     }
-    if (!chosen.length && !rated) { msg.textContent = "Bitte wähle ein Angebot aus oder vergib Sterne."; return; }
+    if (!filled) { msg.textContent = "Bitte wähle ein Angebot, vergib Sterne oder schreib eine Bemerkung."; return; }
 
     btn.disabled = true; btn.textContent = "Wird gesendet …"; msg.textContent = "";
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 15000);
@@ -206,10 +211,7 @@ footer a{color:#fff}
       form.hidden = true;
       $("done").hidden = false;
       $("done-h").textContent = data.name ? "Danke, " + data.name + "!" : "Danke!";
-      const parts = [];
-      if (chosen.length) parts.push("Dein Interesse an " + chosen.join(", "));
-      if (rated) parts.push(chosen.length ? "deine Bewertung" : "Deine Bewertung");
-      $("done-p").textContent = parts.join(" und ") + (parts.length > 1 ? " sind" : " ist") + " angekommen.";
+      $("done-p").textContent = "Dein Wunschzettel ist angekommen" + (chosen.length ? " – mit Interesse an " + chosen.join(", ") : "") + ".";
       window.scrollTo(0, 0);
       $("done-h").focus();
     } catch (err) {
