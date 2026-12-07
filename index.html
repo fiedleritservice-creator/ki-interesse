@@ -48,6 +48,8 @@ label.l{display:block;font-weight:600;color:var(--dark);margin:0 0 6px}
 .opt{font-weight:400;color:#6B6F7A}
 input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--dark);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 textarea{resize:vertical;min-height:64px;max-height:240px;field-sizing:content}
+#ideen{min-height:96px}
+::placeholder{color:#8A8E99;opacity:1}
 input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
 .who{background:#fff;border-radius:14px;padding:20px;margin-top:24px;box-shadow:0 1px 3px rgba(37,40,47,.08)}
 .who h2{color:var(--dark);font-size:21px;margin:0 0 14px}
@@ -118,6 +120,11 @@ footer a{color:#fff;padding:4px 0}
       <div class="note"><label class="l" for="n-gipfeltreffen">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-gipfeltreffen" maxlength="500" rows="2"></textarea></div>
     </div>
   </div>
+
+  <section class="who">
+    <h2><label for="ideen">Wünsche / Ideen nach weiteren Modulen</label> <span class="opt">(optional)</span></h2>
+    <textarea id="ideen" maxlength="1000" rows="3" placeholder="Was fehlt dir noch? Welches KI-Modul wünschst du dir?"></textarea>
+  </section>
 
   <section class="who" aria-labelledby="who-h">
     <h2 id="who-h">Wer bist du? <span class="opt">(freiwillig)</span></h2>
@@ -190,9 +197,9 @@ footer a{color:#fff;padding:4px 0}
     e.preventDefault();
     if (btn.disabled) return;
     const v = id => $(id).value.trim();
-    const data = {name: v("name").slice(0, 100), firma: v("firma").slice(0, 100)};
+    const data = {name: v("name").slice(0, 100), firma: v("firma").slice(0, 100), module_ideen: v("ideen").slice(0, 1000)};
     const chosen = [];
-    let filled = 0;
+    let filled = data.module_ideen ? 1 : 0;
     for (const k in OFFERS) {
       const on = $("c-" + k).checked, s = stars(k);
       data[k] = on;
@@ -201,7 +208,7 @@ footer a{color:#fff;padding:4px 0}
       if (on) chosen.push(OFFERS[k]);
       if (on || s || data[k + "_note"]) filled++;
     }
-    if (!filled) { msg.textContent = "Bitte wähle ein Angebot, vergib Sterne oder schreib eine Bemerkung."; return; }
+    if (!filled) { msg.textContent = "Bitte wähle ein Angebot, vergib Sterne oder schreib uns eine Idee."; return; }
 
     btn.disabled = true; btn.textContent = "Wird gesendet …"; msg.textContent = "";
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 15000);
