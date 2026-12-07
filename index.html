@@ -23,6 +23,8 @@ h1{color:var(--dark);font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8
 .card{position:relative;background:#fff;border:2px solid transparent;border-radius:14px;box-shadow:0 1px 3px rgba(37,40,47,.08);transition:border-color .15s,box-shadow .15s}
 .card.on{border-color:var(--acc);box-shadow:0 6px 18px rgba(156,64,119,.18)}
 .pick{display:grid;grid-template-columns:56px minmax(0,1fr) 28px;gap:16px;align-items:start;padding:20px;cursor:pointer}
+.idea{grid-column:1/-1}
+.head{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:20px}
 .pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .ico{width:56px;height:56px;border-radius:50%;background:var(--acc2);display:grid;place-items:center}
 .ico svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -68,7 +70,7 @@ button:disabled{opacity:.6;cursor:wait}
 #done h1:focus{outline:none}
 footer{font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:#fff;padding:4px 0}
-@media(max-width:600px){button{width:100%}.pick{padding:16px;gap:12px;grid-template-columns:44px minmax(0,1fr) 28px}.pick .ico{width:44px;height:44px}.pick .ico svg{width:24px;height:24px}.t{font-size:19px}.stars{padding:0 16px 12px}.note{padding:0 16px 16px}}
+@media(max-width:600px){button{width:100%}.pick{padding:16px;gap:12px;grid-template-columns:44px minmax(0,1fr) 28px}.head{padding:16px;gap:12px;grid-template-columns:44px minmax(0,1fr)}.pick .ico,.head .ico{width:44px;height:44px}.pick .ico svg,.head .ico svg{width:24px;height:24px}.t{font-size:19px}.stars{padding:0 16px 12px}.note{padding:0 16px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -119,12 +121,15 @@ footer a{color:#fff;padding:4px 0}
       </label>
       <div class="note"><label class="l" for="n-gipfeltreffen">Deine Idee oder Bemerkung <span class="opt">(optional)</span></label><textarea id="n-gipfeltreffen" maxlength="500" rows="2"></textarea></div>
     </div>
-  </div>
 
-  <section class="who">
-    <h2><label for="ideen">Wünsche / Ideen nach weiteren Modulen</label> <span class="opt">(optional)</span></h2>
-    <textarea id="ideen" maxlength="1000" rows="3" placeholder="Was fehlt dir noch? Welches KI-Modul wünschst du dir?"></textarea>
-  </section>
+    <div class="card idea">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.7 10.7c.7.6 1.2 1.4 1.2 2.3h5c0-.9.5-1.7 1.2-2.3A6 6 0 0 0 12 3z"/></svg></span>
+        <span><span class="t">Wünsche / Ideen nach weiteren Modulen</span><span id="d-ideen">Welches KI-Modul fehlt dir noch? Was würde dir im Alltag helfen?</span></span>
+      </div>
+      <div class="note"><label class="l" for="ideen">Dein Wunsch oder deine Idee <span class="opt">(optional)</span></label><textarea id="ideen" maxlength="1000" rows="3" aria-describedby="d-ideen"></textarea></div>
+    </div>
+  </div>
 
   <section class="who" aria-labelledby="who-h">
     <h2 id="who-h">Wer bist du? <span class="opt">(freiwillig)</span></h2>
